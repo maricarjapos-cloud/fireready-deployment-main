@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireReady · Student Research Prototype</title>
+<link rel="stylesheet" href="/static/style.css">
+{% block head %}{% endblock %}
+</head><body>
+<header class="nav"><div class="shell nav-inner"><a class="brand" href="/"><span class="brand-icon">FR</span> FireReady <small>ITE 18 prototype</small></a>
+<nav><a href="/">Home</a><a href="/knowledge-check">Knowledge check</a>{% if logged_in %}<a href="/admin">Dashboard</a>{% else %}<a href="/admin/login">Admin</a>{% endif %}</nav></div></header>
+<main class="shell">{% block content %}{% endblock %}</main>
+<footer class="footer shell"><strong>Educational prototype only.</strong> Not a fire alarm, evacuation-routing tool, BFP approval or substitute for posted safety signs. Follow on-site emergency procedures and official responders.</footer>
+</body></html>

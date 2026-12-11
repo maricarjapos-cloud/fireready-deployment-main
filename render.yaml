@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fireready-class-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bootstrap_admin.py && uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: FIREREADY_PRODUCTION
+        value: "1"
+      - key: FIREREADY_SESSION_SECRET
+        generateValue: true
+      - key: FIREREADY_ADMIN_USERNAME
+        value: admin
+      - key: FIREREADY_ADMIN_PASSWORD
+        sync: false

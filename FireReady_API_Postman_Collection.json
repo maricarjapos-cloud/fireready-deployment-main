@@ -1,0 +1,16 @@
+{
+  "info": {
+    "name": "FireReady Prototype API Tests (safe fictional data only)",
+    "description": "Preliminary requests for the ITE 18 research prototype; replace site_code with a fictional test value or a genuinely approved participant site.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"base_url","value":"http://127.0.0.1:8000"},
+    {"key":"site_code","value":"nonexistent-demo-code"}
+  ],
+  "item": [
+    {"name":"Health check", "request":{"method":"GET","url":{"raw":"{{base_url}}/health","host":["{{base_url}}"],"path":["health"]}}},
+    {"name":"Public site API (200 / 409 / 404)", "request":{"method":"GET","url":{"raw":"{{base_url}}/api/sites/{{site_code}}","host":["{{base_url}}"],"path":["api","sites","{{site_code}}"]}}},
+    {"name":"Public QR (verified only)", "request":{"method":"GET","url":{"raw":"{{base_url}}/qr/{{site_code}}.png","host":["{{base_url}}"],"path":["qr","{{site_code}}.png"]}}}
+  ]
+}
